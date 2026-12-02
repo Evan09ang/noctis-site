@@ -181,61 +181,6 @@ if (preview && buttons.length) {
   });
 }
 
-const featureTabs = [...document.querySelectorAll('[role="tab"]')];
-const screens = [...document.querySelectorAll('[data-screen]')];
-
-function selectFeature(tab) {
-  const feature = tab.id.replace('tab-', '');
-  featureTabs.forEach((item) => {
-    const selected = item === tab;
-    item.setAttribute('aria-selected', String(selected));
-    item.tabIndex = selected ? 0 : -1;
-    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
-  });
-  screens.forEach((screen) => {
-    const selected = screen.dataset.screen === feature;
-    screen.classList.toggle('is-current', selected);
-    screen.setAttribute('aria-hidden', String(!selected));
-  });
-  tab.closest('.product').dataset.feature = feature;
-}
-
-featureTabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectFeature(tab));
-  tab.addEventListener('keydown', (event) => {
-    let target;
-    if (event.key === 'ArrowRight') target = (index + 1) % featureTabs.length;
-    if (event.key === 'ArrowLeft') target = (index + featureTabs.length - 1) % featureTabs.length;
-    if (event.key === 'Home') target = 0;
-    if (event.key === 'End') target = featureTabs.length - 1;
-    if (target === undefined) return;
-    event.preventDefault();
-    featureTabs[target].focus();
-    selectFeature(featureTabs[target]);
-  });
-});
-
-const deviceStage = document.querySelector('.feature-device');
-if (deviceStage) {
-  let start;
-  deviceStage.addEventListener('pointerdown', (event) => {
-    if (!event.isPrimary || event.pointerType === 'mouse') return;
-    start = { id: event.pointerId, x: event.clientX, y: event.clientY };
-    deviceStage.setPointerCapture(event.pointerId);
-  });
-  deviceStage.addEventListener('pointercancel', () => { start = null; });
-  deviceStage.addEventListener('pointerup', (event) => {
-    if (start?.id !== event.pointerId) return;
-    const dx = event.clientX - start.x;
-    const dy = event.clientY - start.y;
-    start = null;
-    if (Math.abs(dx) < 38 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
-    const current = featureTabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
-    const target = featureTabs[current + (dx < 0 ? 1 : -1)];
-    if (target) selectFeature(target);
-  });
-}
-
 if ('IntersectionObserver' in window) {
   const reveal = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {

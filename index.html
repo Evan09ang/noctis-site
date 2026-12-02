@@ -10,7 +10,9 @@
   <link rel="preload" as="image" href="assets/forest.jpg" fetchpriority="high">
   <link rel="stylesheet" href="assets/site.css?v=8">
   <link rel="stylesheet" href="assets/product.css?v=8">
-  <script src="assets/site.js?v=8" defer></script>
+  <link rel="stylesheet" href="assets/story.css?v=1">
+  <script src="assets/site.js?v=9" defer></script>
+  <script src="assets/story.js?v=1" defer></script>
 </head>
 <body class="landing">
   <a class="skip" href="#main">跳到内容</a>
@@ -22,6 +24,7 @@
       <details class="nav-menu"><summary aria-label="导航菜单"><svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg></summary><div><a href="rain.html">雨声实验室</a><a href="clock.html">床头钟</a><a href="sleep.html">睡眠工具</a><a href="about.html">关于</a><a href="support.html">用户支持</a></div></details>
     </nav>
   </header>
+  <div class="page-progress" aria-hidden="true"><span></span></div>
   <main id="main">
     <section class="opening player" id="scenes" aria-labelledby="hero-title">
         <div class="scene-media" aria-hidden="true">
@@ -32,8 +35,8 @@
         </div>
         <div class="hero-layout wrap">
           <div class="intro">
-            <h1 id="hero-title">自然声，<br>自由调</h1>
-            <p>15 种环境声，离线播放、自由混音、定时叫醒。</p>
+            <h1 id="hero-title"><span>让声音</span><br><span>慢下来</span></h1>
+            <p>15 种离线环境声。调出自己的雨夜、混音和午睡时刻。</p>
             <div class="hero-actions">
               <a class="button" href="support.html#android">下载 Android 版 <svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
               <a class="text-link" href="#features">探索 App <svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#jumpDown"/></svg></a>
@@ -62,6 +65,67 @@
         </div>
         <audio id="sample" preload="none" loop></audio><audio id="sample-next" preload="none" loop></audio>
     </section>
+    <section class="scroll-story" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="story-heading" data-reveal>
+          <h2 id="features-title">从一场雨开始</h2>
+          <nav class="story-nav" aria-label="功能章节">
+            <a href="#chapter-field" data-story-link="field">林间声境</a>
+            <a href="#chapter-mix" data-story-link="mix">自由混音</a>
+            <a href="#chapter-nap" data-story-link="nap">小睡叫醒</a>
+          </nav>
+        </div>
+        <div class="story-layout">
+          <div class="story-stage" data-story-stage aria-hidden="true">
+            <div class="story-backdrops">
+              <img src="assets/rain-window.jpg" data-story-view="field" class="is-current" alt="" loading="lazy">
+              <img src="assets/stream.jpg" data-story-view="mix" alt="" loading="lazy">
+              <img src="assets/ocean.jpg" data-story-view="nap" alt="" loading="lazy">
+            </div>
+            <div class="story-device">
+              <img src="assets/app-field.jpg?v=172" data-story-view="field" class="is-current" alt="" width="585" height="1266" loading="lazy">
+              <img src="assets/app-mix.jpg?v=172" data-story-view="mix" alt="" width="585" height="1266" loading="lazy">
+              <img src="assets/app-nap.jpg" data-story-view="nap" alt="" width="585" height="1266" loading="lazy">
+            </div>
+            <span class="story-position"><span></span></span>
+          </div>
+          <div class="story-steps">
+            <article id="chapter-field" class="story-step" data-story-step="field">
+              <div class="story-copy" data-reveal>
+                <p class="story-kicker">林间声境</p>
+                <h3>走进雨里</h3>
+                <p>拖动听点，在林雨、溪流和林风之间移动。靠近哪处，哪路声音就更清楚。雨势可以单独调节。</p>
+                <a class="text-link" href="rain.html">试试网页雨声 <svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
+              </div>
+              <figure class="story-poster" data-poster>
+                <img src="assets/app-field.jpg?v=172" alt="林间声境里的可拖动听点和雨量刻度" width="585" height="1266" loading="lazy">
+              </figure>
+            </article>
+            <article id="chapter-mix" class="story-step" data-story-step="mix">
+              <div class="story-copy" data-reveal>
+                <p class="story-kicker">自由混音</p>
+                <h3>给音乐加一层风</h3>
+                <p>叠加溪流、林风和本地音乐。每路声音都有独立音量，调好的组合可以保存。</p>
+              </div>
+              <figure class="story-poster" data-poster>
+                <img src="assets/app-mix.jpg?v=172" alt="混音页面独立调整每一路声音的音量" width="585" height="1266" loading="lazy">
+              </figure>
+            </article>
+            <article id="chapter-nap" class="story-step" data-story-step="nap">
+              <div class="story-copy" data-reveal>
+                <p class="story-kicker">小睡叫醒</p>
+                <h3>醒来，也可以慢一点</h3>
+                <p>选好时间和叫醒声。结束时环境声先淡出，再让铃声、鸟鸣或溪流渐渐响起。</p>
+                <a class="text-link" href="support.html#nap-help">查看叫醒设置 <svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
+              </div>
+              <figure class="story-poster" data-poster>
+                <img src="assets/app-nap.jpg" alt="小睡叫醒设置界面" width="585" height="1266" loading="lazy">
+              </figure>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="web-tools" id="web-tools" aria-labelledby="tools-title">
       <div class="wrap">
         <div class="section-heading" data-reveal><h2 id="tools-title">在线工具</h2><a class="text-link" href="sleep.html">睡眠工具 <svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></div>
@@ -77,32 +141,6 @@
             <span class="tool-arrow"><svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></span>
           </a>
         </div>
-      </div>
-    </section>
-    <section class="features" id="features" aria-labelledby="features-title">
-      <div class="wrap">
-      <div class="section-heading" data-reveal><h2 id="features-title">把声音调成你的</h2><a class="text-link" href="#demo">操作演示 <svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#jumpDown"/></svg></a></div>
-      <div class="product" data-feature="field">
-        <div class="product-copy">
-          <div class="feature-tabs" role="tablist" aria-label="探索 NOCTIS 功能">
-            <button id="tab-field" role="tab" type="button" aria-selected="true" aria-controls="panel-field">雨雪声境</button>
-            <button id="tab-mix" role="tab" type="button" aria-selected="false" aria-controls="panel-mix" tabindex="-1">自由混音</button>
-            <button id="tab-nap" role="tab" type="button" aria-selected="false" aria-controls="panel-nap" tabindex="-1">小睡叫醒</button>
-          </div>
-          <div class="feature-panels">
-            <section id="panel-field" role="tabpanel" aria-labelledby="tab-field" tabindex="0"><h3>调整雨雪的轻重与远近</h3><a class="text-link" href="rain.html">打开雨声实验室 <svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></section>
-            <section id="panel-mix" role="tabpanel" aria-labelledby="tab-mix" tabindex="0" hidden><h3>为音乐混入一层环境声</h3><p>导入本地音乐，逐轨调整音量，保存喜欢的组合。</p></section>
-            <section id="panel-nap" role="tabpanel" aria-labelledby="tab-nap" tabindex="0" hidden><h3>选一种声音定时叫醒</h3><p>到点后环境声淡出，换上渐强的铃声、鸟鸣或溪流。</p><a class="text-link" href="support.html#nap-help">小睡使用方法 <svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></section>
-          </div>
-        </div>
-        <figure class="feature-device" data-reveal>
-          <div class="device">
-            <img class="feature-screen is-current" data-screen="field" src="assets/app-field.jpg" alt="雨雪四象限声境界面" width="585" height="1266" loading="lazy">
-            <img class="feature-screen" data-screen="mix" src="assets/app-mix.jpg" alt="自由混音界面" width="585" height="1266" loading="lazy" aria-hidden="true">
-            <img class="feature-screen" data-screen="nap" src="assets/app-nap.jpg" alt="小睡叫醒设置界面" width="585" height="1266" loading="lazy" aria-hidden="true">
-          </div>
-        </figure>
-      </div>
       </div>
     </section>
     <section class="demo" id="demo" aria-labelledby="demo-title">
