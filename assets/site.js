@@ -104,7 +104,9 @@ if (preview && buttons.length) {
     updateButton();
   }
 
+  document.addEventListener('noctis:exp',stop);
   async function playSelection() {
+    document.dispatchEvent(new Event('noctis:hero'));
     const id = ++revision;
     const previous = active.paused || !volumeSupported ? null : active;
     const next = tracks.find((track) => track !== previous);

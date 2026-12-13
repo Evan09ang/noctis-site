@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="NOCTIS 离线自然声播放器。试听林风、溪流和海浪，调节雨声，或下载 Android 版自由混音。">
+  <meta name="description" content="NOCTIS 离线自然声播放器。试听拓展雨、风与云海，探索 21 种离线环境声、冥想和桌面小组件。">
   <meta name="theme-color" content="#0e1a15">
   <title>NOCTIS · 自然声播放器</title>
   <link rel="icon" href="assets/mark.svg">
@@ -11,8 +11,10 @@
   <link rel="stylesheet" href="assets/site.css?v=8">
   <link rel="stylesheet" href="assets/product.css?v=8">
   <link rel="stylesheet" href="assets/story.css?v=1">
-  <script src="assets/site.js?v=9" defer></script>
+  <script src="assets/site.js?v=10" defer></script>
   <script src="assets/story.js?v=1" defer></script>
+  <link rel="stylesheet" href="assets/expansion.css?v=1">
+  <script src="assets/expansion.js?v=1" defer></script>
 </head>
 <body class="landing">
   <a class="skip" href="#main">跳到内容</a>
@@ -36,10 +38,10 @@
         <div class="hero-layout wrap">
           <div class="intro">
             <h1 id="hero-title"><span>让声音</span><br><span>慢下来</span></h1>
-            <p>15 种离线环境声。调出自己的雨夜、混音和午睡时刻。</p>
+            <p>21 种离线环境声。听一场雨，或跟着云海里的声音冥想。</p>
             <div class="hero-actions">
               <a class="button" href="support.html#android">下载 Android 版 <svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-              <a class="text-link" href="#features">探索 App <svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#jumpDown"/></svg></a>
+              <a class="text-link" href="#expansion">试听新声景 <svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#jumpDown"/></svg></a>
             </div>
           </div>
           <div class="hero-deck">
@@ -64,6 +66,34 @@
           </div>
         </div>
         <audio id="sample" preload="none" loop></audio><audio id="sample-next" preload="none" loop></audio>
+    </section>
+    <section id="expansion" class="expansion" aria-labelledby="expand-title">
+      <div class="wrap exp-heading">
+        <div><p class="release-label">NOCTIS 1.8</p><h2 id="expand-title">雨落，风起，云开。</h2></div>
+        <p>三组声音包，六段新声景。<br>戴上耳机，选一处停留。</p>
+      </div>
+      <div class="wrap exp-player">
+        <video muted playsinline loop disablepictureinpicture preload="none" poster="assets/cloud_light.jpg" aria-hidden="true"></video>
+        <div class="exp-interface">
+          <div class="exp-top"><span class="exp-count">01 / 06</span><button type="button" id="exp-motion">暂停画面</button></div>
+          <div class="exp-track">
+            <div aria-live="polite"><p id="exp-category">拓展云（意象）</p><h3 id="exp-name">云上初光</h3></div>
+            <button type="button" id="exp-play" aria-pressed="false" aria-label="试听云上初光">
+              <svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>
+            </button>
+          </div>
+          <div class="exp-options" role="group" aria-label="选择声音包曲目">
+            <button type="button" data-source="cloud_light" data-pack="拓展云（意象）" aria-pressed="true">云上初光</button>
+            <button type="button" data-source="cloud_moon" data-pack="拓展云（意象）" aria-pressed="false">月下云海</button>
+            <button type="button" data-source="rain_pond" data-pack="拓展雨" aria-pressed="false">雨落池畔</button>
+            <button type="button" data-source="rain_dusk" data-pack="拓展雨" aria-pressed="false">暮色微雨</button>
+            <button type="button" data-source="wind_reed" data-pack="拓展风" aria-pressed="false">芦苇轻风</button>
+            <button type="button" data-source="wind_valley" data-pack="拓展风" aria-pressed="false">山谷晚风</button>
+          </div>
+          <span id="exp-status" role="status"></span>
+        </div>
+        <audio preload="none" loop></audio><audio preload="none" loop></audio>
+      </div>
     </section>
     <section class="scroll-story" id="features" aria-labelledby="features-title">
       <div class="wrap">
@@ -143,10 +173,19 @@
         </div>
       </div>
     </section>
-    <section class="demo" id="demo" aria-labelledby="demo-title">
-      <div class="wrap demo-layout">
-        <div data-reveal><h2 id="demo-title">亲耳听见</h2><div class="hero-actions"><a class="button" href="support.html#android">下载 Android 版 <svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a><a class="text-link" href="support.html#ios">iOS 上线通知 <svg class="glyph" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a></div></div>
-        <figure class="proof-video" data-reveal><video controls playsinline preload="none" poster="assets/app-demo.jpg" aria-label="NOCTIS 雨雪声境、自由混音、小睡叫醒操作录屏"><source src="assets/app-demo.mp4" type="video/mp4"></video><figcaption>1.3.0 操作录屏</figcaption></figure>
+    <section class="new-app" id="demo" aria-labelledby="demo-title">
+      <div class="wrap new-layout">
+        <div class="new-art"><img id="new-screen" src="assets/v18-moon.jpg" width="585" height="1266" alt="月下云海冥想练习界面" loading="lazy"></div>
+        <div class="new-details">
+          <h2 id="demo-title">在手机上听。</h2>
+          <div class="new-choices" role="group" aria-label="查看新版界面">
+            <button data-shot="moon" aria-pressed="true" data-alt="月下云海冥想练习界面"><strong>独立冥想</strong><span>选 3、8、15 或 30 分钟。普通话合成引导只在开场出现，也可以全程只听自然声。</span></button>
+            <button data-shot="timer" aria-pressed="false" data-alt="带刻度的睡眠定时滑杆"><strong>滑动定时</strong><span>像调音量一样滑动。轻点常用刻度，或直接填入分钟数。</span></button>
+            <button data-shot="desk" aria-pressed="false" data-alt="床头钟时间与播放界面"><strong>三款桌面小组件</strong><span>在 Android 桌面看时间、控制播放，打开配置快照，或从声景封面进入全屏视频。</span></button>
+            <button data-shot="packs" aria-pressed="false" data-alt="声音包中拓展雨与拓展风的封面"><strong>今日声景</strong><span>手选城市，首页会按当地天气推荐声音包里的曲目。每日通知单独开启，无需定位。</span></button>
+          </div>
+          <div class="hero-actions"><a class="button" href="support.html#android">下载 Android 版</a><a class="text-link" href="support.html#ios">iOS 上线通知</a></div>
+        </div>
       </div>
     </section>
   </main>
