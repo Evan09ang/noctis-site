@@ -16,7 +16,7 @@ async function showLatestDownload() {
     if (!apk) return;
 
     const size = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 1 }).format(apk.size / 1_048_576);
-    downloadStatus.textContent = release.tag_name.replace(/^v/, '') + ' · ' + size + ' MiB · 包含离线音视频素材';
+    downloadStatus.textContent = release.tag_name.replace(/^v/, '') + ' · ' + size + ' MiB · 通用轻量版 · 51 种环境声离线可听';
     downloadLink.href = expectedUrl;
     digest.hidden = !/^sha256:[a-f0-9]{64}$/i.test(apk.digest ?? '');
     if (!digest.hidden) digest.textContent = 'SHA-256 ' + apk.digest.slice(7);
